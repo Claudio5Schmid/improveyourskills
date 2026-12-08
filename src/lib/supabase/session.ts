@@ -31,7 +31,7 @@ export async function createSessionClient(): Promise<SupabaseClient> {
           }
         } catch {
           // Called from a Server Component, where cookies are read-only.
-          // Harmless: the middleware refreshes the session cookies instead.
+          // Harmless: the proxy refreshes the session cookies instead.
         }
       },
     },

@@ -16,7 +16,7 @@ const PUBLIC_ADMIN_PATHS = ["/admin/login", "/admin/auth/callback"];
  * admin would be logged out after an hour).
  *
  * Membership in the `admins` table is checked one layer further in, in
- * `getAdminSession()` — the middleware answers "is this a valid session?", the
+ * `getAdminSession()` — the proxy answers "is this a valid session?", the
  * layout and every Server Action answer "is this person an admin?".
  */
 async function adminMiddleware(request: NextRequest): Promise<NextResponse> {
@@ -76,7 +76,14 @@ async function adminMiddleware(request: NextRequest): Promise<NextResponse> {
   return response;
 }
 
-export default async function middleware(request: NextRequest) {
+/**
+ * Next 16 renamed the `middleware` file convention to `proxy`. The one real
+ * consequence: `proxy` always runs on the Node runtime — the edge runtime is
+ * not supported here and cannot be configured. Nothing below needs the edge:
+ * `Buffer` and `crypto.randomUUID()` are native on Node, and the one network
+ * call (Supabase `getUser()`, admin paths only) works the same.
+ */
+export default async function proxy(request: NextRequest) {
   // A fresh nonce per request, needed for the CSP — that's the one security
   // header that can't be static in next.config.ts (see src/lib/csp.ts).
   // Set on the request BEFORE either branch runs, so it's present on the

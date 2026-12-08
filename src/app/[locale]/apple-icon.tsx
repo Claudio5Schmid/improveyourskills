@@ -4,8 +4,8 @@ import { BrandMark } from "@/components/BrandMark";
 /**
  * Lives under [locale], not at the app root next to icon.svg — has to.
  * `icon.svg` is a static file with a `.svg` in its URL, so next-intl's
- * middleware (which skips any path containing a dot) never touches it. This
- * file resolves to an extension-less URL (`/apple-icon`), so the middleware
+ * proxy (which skips any path containing a dot) never touches it. This
+ * file resolves to an extension-less URL (`/apple-icon`), so the proxy
  * rewrites it to `/de/apple-icon` like any other page — and 404s unless a
  * route actually exists there. Same reasoning already applies to
  * opengraph-image.tsx next door.
