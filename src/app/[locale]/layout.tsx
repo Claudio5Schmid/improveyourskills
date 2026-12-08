@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 /**
  * Force dynamic rendering — deliberately no `generateStaticParams` here.
- * The CSP in `src/middleware.ts` gives every `<script>` tag a fresh nonce
+ * The CSP in `src/proxy.ts` gives every `<script>` tag a fresh nonce
  * per request (see `src/lib/csp.ts`), but a statically prerendered/cached
  * page bakes in whatever nonce (or none) was present at cache time, which
  * then never matches the fresh nonce on the response header. The mismatch
@@ -57,7 +57,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${syne.variable} ${dmSans.variable}`}>
+    <html lang={locale} className={`${syne.variable} ${dmSans.variable}`} data-scroll-behavior="smooth">
       <body>
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
         <CloudflareAnalytics />

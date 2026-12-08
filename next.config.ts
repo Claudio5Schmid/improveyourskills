@@ -5,6 +5,19 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   /**
+   * Next 16 writes an `AGENTS.md` at the project root on every `next dev` —
+   * one block of instructions for AI coding agents, one with upgrade notes —
+   * and re-creates it if deleted. Both are switched off here: this repo already
+   * states its conventions in `CLAUDE.md`, and a file that reappears on its own
+   * after every `git clean` is noise in the diff.
+   *
+   * `agentRules` is top-level, `agentUpgrade` sits under `experimental` and
+   * defaults to "security" — one flag alone would leave the other block behind.
+   */
+  agentRules: false,
+  experimental: { agentUpgrade: false },
+
+  /**
    * Permanent (301) redirects from the old hand-written .html URLs to the new
    * clean routes. Kept in next.config so they survive any hosting change
    * (brief Phase 1.3). The old site was German-only, so each maps to the
@@ -26,7 +39,7 @@ const nextConfig: NextConfig = {
   /**
    * Security headers (brief Phase 7 §Livegang). Four of the five live here,
    * static, on every route — the fifth, Content-Security-Policy, needs a
-   * fresh nonce per request and is set in `src/middleware.ts` instead (see
+   * fresh nonce per request and is set in `src/proxy.ts` instead (see
    * `src/lib/csp.ts` for why and what it allows).
    *
    * Keep the admin out of search engines. The `<meta name="robots">` tag in
