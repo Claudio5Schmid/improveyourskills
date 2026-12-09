@@ -2,7 +2,7 @@ import { supabaseUrl } from "./supabase/env";
 
 /**
  * Content-Security-Policy, built once per request (needs a fresh nonce every
- * time — that's why this lives in middleware.ts, not next.config.ts, unlike
+ * time — that's why this lives in proxy.ts, not next.config.ts, unlike
  * the other four security headers). Every host below is something the site
  * genuinely loads today, checked against the actual code, not guessed:
  *

@@ -10,6 +10,12 @@ function photo(year: number): GalleryPhoto {
     thumb: { width: 100, height: 100 },
     medium: { width: 100, height: 100 },
     large: { width: 100, height: 100 },
+    // Die Standardwerte aus der Migration (20260815110000_focal_point.sql):
+    // Mitte, kein Zoom. Diese drei Felder fehlten hier seit b5e6744, was erst
+    // Next 16 beim Build auffiel — Next 15 hat Testdateien nicht mitgeprüft.
+    focalX: 50,
+    focalY: 50,
+    zoom: 1,
   };
 }
 

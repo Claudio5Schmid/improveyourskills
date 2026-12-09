@@ -14,7 +14,7 @@ import { headers } from "next/headers";
  * reports fake page views against the real site's numbers.
  *
  * The script tag carries the same per-request nonce Next's own scripts get
- * (`src/middleware.ts` sets it, this reads it back via `headers()`) — it has
+ * (`src/proxy.ts` sets it, this reads it back via `headers()`) — it has
  * to, because it's a static tag in our HTML rather than one inserted by an
  * already-trusted script, so `'strict-dynamic'` in the CSP (src/lib/csp.ts)
  * wouldn't trust it on its own.
