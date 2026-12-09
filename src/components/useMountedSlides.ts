@@ -32,8 +32,16 @@ export function useMountedSlides(count: number, current: number): (index: number
     return () => window.clearTimeout(id);
   }, []);
 
-  useEffect(() => {
-    if (count === 0) return;
+  // Adjusted during render rather than in an effect (React's documented
+  // "storing information from previous renders"): the new slide is in
+  // `mounted` before this render commits, so it never paints a frame with the
+  // slide missing. `seen` is null on the first render, so the initial slide is
+  // picked up exactly as the old mount effect did. The effect form also
+  // triggered react-hooks/set-state-in-effect.
+  const [seen, setSeen] = useState<{ current: number; settled: boolean } | null>(null);
+
+  if (count > 0 && (seen === null || seen.current !== current || seen.settled !== settled)) {
+    setSeen({ current, settled });
     setMounted((prev) => {
       const next = new Set(prev);
       next.add(current);
@@ -43,7 +51,7 @@ export function useMountedSlides(count: number, current: number): (index: number
       if (settled) next.add((current + 1) % count);
       return next.size === prev.length ? prev : Array.from(next);
     });
-  }, [current, count, settled]);
+  }
 
   return (index: number) => mounted.includes(index);
 }

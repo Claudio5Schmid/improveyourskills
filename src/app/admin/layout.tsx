@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={`${syne.variable} ${dmSans.variable}`}>
+    <html lang="de" className={`${syne.variable} ${dmSans.variable}`} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

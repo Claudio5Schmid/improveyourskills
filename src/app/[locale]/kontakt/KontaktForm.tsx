@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
@@ -35,12 +35,19 @@ export default function KontaktForm() {
 
   // Turnstile tokens are single-use — any failed attempt needs a fresh
   // challenge before the visitor can retry.
-  useEffect(() => {
+  //
+  // Adjusted during render rather than in an effect: React re-runs this
+  // render before committing, so the widget remounts in the same pass as the
+  // error message instead of a frame later. The effect form also triggered
+  // react-hooks/set-state-in-effect (cascading renders).
+  const [seenState, setSeenState] = useState(state);
+  if (seenState !== state) {
+    setSeenState(state);
     if (state.status === "error" || state.status === "rateLimited") {
       setToken("");
       setAttempt((a) => a + 1);
     }
-  }, [state]);
+  }
 
   if (state.status === "success") {
     return (

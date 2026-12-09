@@ -40,3 +40,10 @@ yarn-error.log*
 
 # Claude Code session-local config (per-user permissions, launch profile).
 .claude/
+
+# ─── Interne Sicherheitsunterlagen ──────────────────────────────────────
+# Bedrohungsmodell, Audit-Prozess und Befunde bleiben lokal. Dieses
+# Repository ist öffentlich; das Bedrohungsmodell benennt die wertvollsten
+# Ziele, die schwächste Stelle der Anmeldung und wo sich das Suchen nach
+# einem Schlüssel lohnen würde. Das gehört nicht ins Netz.
+docs/security/
